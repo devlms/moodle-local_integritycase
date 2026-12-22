@@ -4,6 +4,7 @@
 
 - The case page fits a phone screen, and each case in the list reads as a card there.
 - Colours follow the site theme on Moodle 5.x.
+- The pages follow a dark theme: greys, highlights and warnings use the theme's colours.
 
 ## 1.0.0 (2026-11-08)
 
