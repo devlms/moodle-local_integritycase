@@ -1,5 +1,10 @@
 # Changes
 
+## Unreleased
+
+- The case page fits a phone screen.
+- Colours follow the site theme on Moodle 5.x.
+
 ## 1.0.0 (2026-11-08)
 
 First stable release.
