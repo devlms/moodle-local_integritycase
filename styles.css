@@ -247,3 +247,62 @@
         padding-right: 0;
     }
 }
+
+/* Phones: every row reads as a card, so no column or button is cut off. */
+@media (max-width: 767.98px) {
+    .local-integritycase-list .local-integritycase-table,
+    .local-integritycase-list .local-integritycase-table tbody,
+    .local-integritycase-list .local-integritycase-table tr,
+    .local-integritycase-list .local-integritycase-table tbody th,
+    .local-integritycase-list .local-integritycase-table tbody td {
+        display: block;
+        width: 100%;
+    }
+
+    .local-integritycase-list .local-integritycase-table thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+    }
+
+    .local-integritycase-list .local-integritycase-table tbody tr {
+        padding: .75rem .5rem;
+        border-bottom: 1px solid var(--bs-border-color, #dee2e6);
+    }
+
+    .local-integritycase-list .local-integritycase-table tbody th,
+    .local-integritycase-list .table.local-integritycase-table tbody td {
+        padding: .2rem 0;
+        border: 0;
+        background: none;
+        text-align: start;
+        white-space: normal;
+    }
+
+    .local-integritycase-list .local-integritycase-table tbody td[data-label] {
+        display: grid;
+        grid-template-columns: 8.5rem minmax(0, 1fr);
+        gap: .75rem;
+        align-items: baseline;
+        justify-items: start;
+    }
+
+    .local-integritycase-list .local-integritycase-table tbody td[data-label]::before {
+        content: attr(data-label);
+        color: var(--bs-secondary-color, #5b6269);
+        font-size: .875rem;
+        font-weight: 400;
+    }
+
+    .local-integritycase-list .local-integritycase-table tbody td:empty {
+        display: none;
+    }
+}
+
+@media (min-width: 768px) {
+    .local-integritycase-when {
+        white-space: nowrap;
+    }
+}

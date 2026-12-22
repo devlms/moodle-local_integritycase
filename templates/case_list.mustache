@@ -53,44 +53,42 @@
     </div>
     {{/isstaff}}
     {{#hasrows}}
-    <div class="table-responsive">
-        <table class="table generaltable table-hover local-integritycase-table mb-0">
-            <thead>
-                <tr>
-                    {{#isstaff}}<th scope="col">{{#str}}student, local_integritycase{{/str}}</th>{{/isstaff}}
-                    <th scope="col">{{#str}}activity, local_integritycase{{/str}}</th>
-                    <th scope="col">{{#str}}stage, local_integritycase{{/str}}</th>
-                    <th scope="col">{{#str}}outcome, local_integritycase{{/str}}</th>
-                    {{#isstaff}}<th scope="col">{{#str}}handler, local_integritycase{{/str}}</th>{{/isstaff}}
-                    <th scope="col">{{#str}}updated, local_integritycase{{/str}}</th>
-                </tr>
-            </thead>
-            <tbody>
-                {{#rows}}
-                <tr>
-                    {{#isstaff}}
-                    <td>
-                        <div class="d-flex align-items-center">
-                            {{{picture}}}
-                            <div class="ms-2">
-                                <a href="{{url}}" class="fw-bold">{{student}}</a>
-                                {{#hidden}}<div class="small text-muted">{{#pix}} i/show, core {{/pix}}{{#str}}hiddenbadge, local_integritycase{{/str}}</div>{{/hidden}}
-                            </div>
+    <table role="table" class="table generaltable table-hover local-integritycase-table mb-0">
+        <thead role="rowgroup">
+            <tr role="row">
+                {{#isstaff}}<th scope="col" role="columnheader">{{#str}}student, local_integritycase{{/str}}</th>{{/isstaff}}
+                <th scope="col" role="columnheader">{{#str}}activity, local_integritycase{{/str}}</th>
+                <th scope="col" role="columnheader">{{#str}}stage, local_integritycase{{/str}}</th>
+                <th scope="col" role="columnheader">{{#str}}outcome, local_integritycase{{/str}}</th>
+                {{#isstaff}}<th scope="col" role="columnheader">{{#str}}handler, local_integritycase{{/str}}</th>{{/isstaff}}
+                <th scope="col" role="columnheader">{{#str}}updated, local_integritycase{{/str}}</th>
+            </tr>
+        </thead>
+        <tbody role="rowgroup">
+            {{#rows}}
+            <tr role="row">
+                {{#isstaff}}
+                <td role="cell">
+                    <div class="d-flex align-items-center">
+                        {{{picture}}}
+                        <div class="ms-2">
+                            <a href="{{url}}" class="fw-bold">{{student}}</a>
+                            {{#hidden}}<div class="small text-muted">{{#pix}} i/show, core {{/pix}}{{#str}}hiddenbadge, local_integritycase{{/str}}</div>{{/hidden}}
                         </div>
-                    </td>
-                    {{/isstaff}}
-                    <td>{{activity}}{{^activity}}<span class="text-muted">&ndash;</span>{{/activity}}</td>
-                    <td>
-                        {{^isstaff}}<a href="{{url}}" class="text-decoration-none">{{/isstaff}}<span class="{{stagebadge}}">{{stage}}</span>{{^isstaff}}</a>{{/isstaff}}
-                    </td>
-                    <td>{{outcome}}</td>
-                    {{#isstaff}}<td>{{handler}}</td>{{/isstaff}}
-                    <td class="text-nowrap"><span title="{{updatedfull}}">{{updated}}</span></td>
-                </tr>
-                {{/rows}}
-            </tbody>
-        </table>
-    </div>
+                    </div>
+                </td>
+                {{/isstaff}}
+                <td role="cell" data-label="{{#str}}activity, local_integritycase{{/str}}">{{activity}}{{^activity}}<span class="text-muted">-</span>{{/activity}}</td>
+                <td role="cell" data-label="{{#str}}stage, local_integritycase{{/str}}">
+                    {{^isstaff}}<a href="{{url}}" class="text-decoration-none">{{/isstaff}}<span class="{{stagebadge}}">{{stage}}</span>{{^isstaff}}</a>{{/isstaff}}
+                </td>
+                <td role="cell" data-label="{{#str}}outcome, local_integritycase{{/str}}">{{outcome}}</td>
+                {{#isstaff}}<td role="cell" data-label="{{#str}}handler, local_integritycase{{/str}}">{{handler}}</td>{{/isstaff}}
+                <td role="cell" data-label="{{#str}}updated, local_integritycase{{/str}}" class="local-integritycase-when"><span title="{{updatedfull}}">{{updated}}</span></td>
+            </tr>
+            {{/rows}}
+        </tbody>
+    </table>
     {{/hasrows}}
     {{^hasrows}}
     <div class="local-integritycase-empty text-center border rounded py-5 px-3">
